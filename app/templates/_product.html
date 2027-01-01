@@ -1,0 +1,9 @@
+{% macro product(p) %}
+<li class="card">
+  <h3>{{ p.name }}</h3>
+  <p class="company">{{ p.company }}</p>
+  <p>{{ p.about }}</p>
+  {% if p.note %}<p class="note"><strong>Good to know:</strong> {{ p.note }}</p>{% endif %}
+  <a href="{{ p.source }}" rel="noreferrer">Source<span class="hidden"> for {{ p.name }}</span></a>
+</li>
+{% endmacro %}

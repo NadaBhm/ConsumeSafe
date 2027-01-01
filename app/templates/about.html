@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}About – ConsumeSafe{% endblock %}
+{% block main %}
+<h1>About ConsumeSafe</h1>
+<p>ConsumeSafe tells you if a product is on a boycott list, and suggests Tunisian products instead.</p>
+<h2>Where the list comes from</h2>
+<p>The list is the <a href="{{ source.url }}" rel="noreferrer">{{ source.name }}</a>. The reasons shown are a short summary of what that guide says. The choice is yours.</p>
+<h2>What the three statuses mean</h2>
+<dl>
+  <dt>Boycott target</dt><dd>The BDS movement asks for a full boycott.</dd>
+  <dt>Grassroots boycott</dt><dd>Citizens started this boycott in some countries and the BDS movement supports it.</dd>
+  <dt>Pressure target</dt><dd>The BDS movement asks for pressure, and for a boycott when a good alternative exists.</dd>
+</dl>
+<h2>How we choose Tunisian products</h2>
+<p>Each one has a source. When a Tunisian company has a link with a foreign group, we show it under “Good to know”.</p>
+<h2>Your privacy</h2>
+<p>No account, no cookies, no JavaScript.</p>
+{% endblock %}

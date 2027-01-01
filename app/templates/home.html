@@ -1,0 +1,67 @@
+{% from "_product.html" import product %}
+{% extends "base.html" %}
+{% block title %}{% if result.query %}{{ result.query }} – {% endif %}ConsumeSafe{% endblock %}
+{% block main %}
+<section class="search">
+  <h1>Is this product on the boycott list?</h1>
+  <form action="{{ url_for('home') }}" role="search">
+    <label for="q">Product, brand or 13-digit barcode</label>
+    <div class="row">
+      <input id="q" name="q" type="search" value="{{ result.query }}" maxlength="{{ max_length }}"
+             list="names" autocomplete="off" placeholder="Coca-Cola" required dir="auto"
+             {% if result.status == "empty" %}autofocus{% endif %}>
+      <button>Check</button>
+    </div>
+    <datalist id="names">{% for n in names %}<option value="{{ n }}">{% endfor %}</datalist>
+  </form>
+  {% if result.status == "empty" %}
+  <p class="chips">Try:
+    {% for n in popular %}<a href="{{ url_for('home', q=n) }}">{{ n }}</a>{% endfor %}
+  </p>
+  {% endif %}
+</section>
+
+{% if result.status == "boycott" %}
+{% set b = result.boycott %}
+<section class="verdict bad" role="status">
+  <p class="tag">{{ b.level_label }}</p>
+  <h2>{{ b.name }} is on the boycott list</h2>
+  {% if result.message %}<p>{{ result.message }}</p>{% endif %}
+  <p>{{ b.reason }}</p>
+  {% if b.local_note %}<p>{{ b.local_note }}</p>{% endif %}
+</section>
+<section>
+  {% if b.alternatives %}
+  <h2>Choose Tunisian instead</h2>
+  <ul class="cards">{% for p in b.alternatives %}{{ product(p) }}{% endfor %}</ul>
+  {% else %}
+  <h2>No Tunisian alternative yet</h2>
+  <p>We have not found a Tunisian product that we could verify for “{{ b.category }}”.</p>
+  {% endif %}
+</section>
+{% elif result.status == "tunisian" %}
+<section class="verdict good" role="status">
+  <p class="tag">Tunisian</p>
+  <h2>{{ result.tunisian.name }} is a Tunisian choice</h2>
+  <p>It is not on the boycott list.</p>
+</section>
+<ul class="cards">{{ product(result.tunisian) }}</ul>
+{% elif result.status == "barcode" %}
+<section class="verdict neutral" role="status">
+  <h2>{{ result.message }}</h2>
+  <p>A barcode shows where the company registered, not where the product was made. Search the brand name to be sure.</p>
+</section>
+{% elif result.status == "not_found" %}
+<section class="verdict neutral" role="status">
+  {% if result.suggestions %}
+  <h2>We do not know “{{ result.query }}”</h2>
+  <p class="chips">Did you mean
+    {% for n in result.suggestions %}<a href="{{ url_for('home', q=n) }}">{{ n }}</a>{% endfor %}
+  </p>
+  {% else %}
+  <h2>“{{ result.query }}” is not on our list</h2>
+  <p>Our list is short. Try the name of the parent company, which is often printed on the back of the pack.</p>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}
